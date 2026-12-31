@@ -79,6 +79,26 @@ crushml ui .crushml/run-1735550000/results.json
 
 ---
 
+## CLI reference
+
+| Command | Purpose |
+| --- | --- |
+| `crushml run [OPTIONS] [MODEL_PATH]` | Compare compression variants for a local `.safetensors` file. Use `--demo` to omit the path. |
+| `crushml ui [OPTIONS] <RESULTS_FILE>` | Open an existing `results.json` from a previous run. |
+| `crushml help [COMMAND]` | List commands or show help for one command. |
+
+| Scope | Flag | Effect |
+| --- | --- | --- |
+| Root | `-V`, `--version` | Print the version. |
+| Root, run, ui | `-h`, `--help` | Print help for the current command. |
+| run | `-o`, `--output <DIR>` | Write artifacts and reports here (default `.crushml`). |
+| run | `--max-drop <NUMBER>` | Set the largest cosine similarity drop allowed when choosing a winner (default `0.015`). |
+| run | `--demo` | Benchmark the built-in model. |
+| run | `--json` | Print machine-readable JSON to standard output. |
+| run | `--ui` | Launch the studio after compression. |
+| run, ui | `--port <PORT>` | Set the studio port (default `8586`). On `run`, use with `--ui`. |
+| ui | `--no-browser` | Start the server without opening a browser. |
+
 ## Library Usage
 
 ```rust

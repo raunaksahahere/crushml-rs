@@ -1,4 +1,15 @@
 //! Zero-dependency `.safetensors` binary reader and writer.
+//!
+//! Build a tensor in memory and read its values back before writing a model.
+//!
+//! ```
+//! use crushml::safetensors::TensorData;
+//!
+//! let weights = [1.0, -0.5, 0.25, 0.0];
+//! let tensor = TensorData::from_f32("layer.weight", vec![2, 2], &weights);
+//! assert_eq!(tensor.numel(), 4);
+//! assert_eq!(tensor.to_f32().unwrap(), weights);
+//! ```
 
 use std::collections::BTreeMap;
 use std::fs;

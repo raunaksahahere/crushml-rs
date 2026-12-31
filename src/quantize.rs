@@ -1,4 +1,16 @@
 //! Pure-Rust quantization primitives (FP16, symmetric INT8, packed INT4) and drift metrics.
+//!
+//! Quantize a row of weights with one shared scale and measure the rounding error.
+//!
+//! ```
+//! use crushml::quantize::{dequantize_int8, max_abs_diff, quantize_int8_symmetric};
+//!
+//! let weights = [-1.0, 0.0, 0.5, 1.0];
+//! let shape = [1, 4];
+//! let packed = quantize_int8_symmetric(&weights, &shape, false);
+//! let restored = dequantize_int8(&packed, &shape);
+//! assert!(max_abs_diff(&weights, &restored) < 0.005);
+//! ```
 
 use half::f16;
 

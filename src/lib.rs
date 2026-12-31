@@ -6,6 +6,9 @@
 //! using `rayon`, measures reconstruction error, cosine similarity, and CPU inference latency,
 //! and emits ready-to-use Rust and TypeScript (`onnxruntime-web`) snippets plus an optional
 //! local Pareto Frontier studio UI.
+//!
+//! Start with [`safetensors`] to prepare model weights and [`quantize`] to measure
+//! how closely the compressed values reproduce them.
 
 pub mod codegen;
 pub mod engine;
